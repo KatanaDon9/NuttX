@@ -7,6 +7,14 @@ if ARCH_CHIP_STM32H7
 
 comment "STM32 H7 Configuration Options"
 
+config STM32H7_DISABLE_IDLE_SLEEP_DURING_DEBUG
+	bool "Disable IDLE Sleep (WFI) in debug mode"
+	default n
+	---help---
+		Prevent the idle loop from issuing WFI when CONFIG_DEBUG_SYMBOLS
+		is selected, so an attached SWD/JTAG probe is not dropped when the
+		core halts.  Costs the idle power saving on debug builds only.
+
 choice
 	prompt "STM32 H7 Chip Selection"
 	default ARCH_CHIP_STM32H743ZI

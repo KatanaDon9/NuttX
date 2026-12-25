@@ -1052,7 +1052,20 @@
 /* SD/MMC */
 
 #define GPIO_SDMMC1_CDIR          (GPIO_ALT|GPIO_AF7|GPIO_PORTB|GPIO_PIN9)
-#define GPIO_SDMMC1_CK            (GPIO_ALT|GPIO_AF12|GPIO_PORTC|GPIO_PIN12)
+/* TF-HS STAGE 1 (CORVON 743v1, 2026-07-23, applied on Don's GO CODE) -------
+ * CHANGED LINE — was:
+ *   #define GPIO_SDMMC1_CK        (GPIO_ALT|GPIO_AF12|GPIO_PORTC|GPIO_PIN12)
+ * WHY: no OSPEEDR bits -> speed class 0 = "2 MHz Low speed output"
+ *      (stm32_gpio.h:132-137) on the pin carrying the SDMMC clock
+ *      (20 MHz today, 40 MHz HS target). Its five siblings CMD/D0-D3 already
+ *      carry GPIO_SPEED_50MHz|GPIO_PUSHPULL (this file :1057-1063) at the
+ *      same signaling rate. This line was the only out-of-class pin.
+ * TRACE: Claude/fixes/CORVONV1_TF_OPT_1_PINS.md (full sources)
+ * STAGED: Claude/MSP_DP_1024/code/<this path> (byte-identical change)
+ * VERIFY: card mounts; scope PC12 rise time vs before; benchmark baseline.
+ * ROLLBACK: restore the original line above.
+ * -------------------------------------------------------------------------*/
+#define GPIO_SDMMC1_CK            (GPIO_ALT|GPIO_AF12|GPIO_SPEED_50MHz|GPIO_PUSHPULL|GPIO_PORTC|GPIO_PIN12)
 #define GPIO_SDMMC1_CKIN          (GPIO_ALT|GPIO_AF7|GPIO_PORTB|GPIO_PIN8)
 #define GPIO_SDMMC1_CMD           (GPIO_ALT|GPIO_AF12|GPIO_SPEED_50MHz|GPIO_PUSHPULL|GPIO_PORTD|GPIO_PIN2)
 #define GPIO_SDMMC1_D0            (GPIO_ALT|GPIO_AF12|GPIO_SPEED_50MHz|GPIO_PUSHPULL|GPIO_PORTC|GPIO_PIN8)
